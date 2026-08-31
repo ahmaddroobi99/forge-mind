@@ -1,19 +1,15 @@
 # forge-mind
 
-A CAD-aware physical intelligence workbench for vision, simulation, control, and explainable engineering AI
+Early **geometry-vs-observation** core for a CAD-aware inspection idea. Not a CAD kernel, not a vision stack, not a workbench you can launch.
 
-This repository is **original work** on this account. It is kept for provenance.
+What is actually in this repo:
 
-It is **not** current research. Featured work:
+- `src/forgemind/core.py` — compare a 2D `GeometryReference` to an `Observation` in the same frame; flag an anomaly if hypot(dx, dy) exceeds tolerance; keep the evidence tuple
+- `examples/inspection_demo.py` + `tests/test_core.py`
 
-- [qg-lada-lab](https://github.com/ahmaddroobi99/qg-lada-lab) — QG Lagrangian data assimilation
-- [ai-perception-lab](https://github.com/ahmaddroobi99/ai-perception-lab) — computer vision lab
-- Profile: [github.com/ahmaddroobi99](https://github.com/ahmaddroobi99)
+The package has **no runtime dependencies**. Adapters that would load real CAD or sensors are not implemented.
 
-## Language
-
-Python
-
-## Year
-
-2026
+```bash
+pip install -e ".[dev]"
+pytest
+```
